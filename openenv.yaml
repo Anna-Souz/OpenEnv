@@ -1,0 +1,22 @@
+name: support_ticket_resolution
+version: "1.0.0"
+
+tasks:
+  - id: task1_easy
+    description: "User wants to know the refund policy."
+  - id: task2_medium
+    description: "User has a broken device."
+  - id: task3_hard
+    description: "User has a duplicate charge and a suspiciously large missing fraud charge."
+
+schemas:
+  action: models.env_models.Action
+  observation: models.env_models.Observation
+  reward: float
+
+api_routes:
+  reset: POST /reset
+  step: POST /step
+  state: GET /state
+
+entry_point: env.support_env:SupportEnv
