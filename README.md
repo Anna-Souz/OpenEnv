@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Customer Support Ticket Resolution Environment
 
 ## Problem Description & Motivation
@@ -59,3 +60,16 @@ This package includes a Docker container that wraps the `SupportEnv` inside a Fa
 - `POST /step`
 - `GET /state`
 To deploy, simply upload the directory up to a new Space (Docker type). The app runs automatically on `0.0.0.0:7860`.
+=======
+---
+title: Openenv
+emoji: 📈
+colorFrom: gray
+colorTo: purple
+sdk: docker
+pinned: false
+license: mit
+---
+
+Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+>>>>>>> 42842c7dca3355f58b1abe1ab803acd6b3e3bf7a
