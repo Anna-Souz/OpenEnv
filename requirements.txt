@@ -3,3 +3,4 @@ fastapi
 uvicorn
 openai>=1.0.0
 pyyaml
+openenv-core>=0.2.0
