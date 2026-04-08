@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "support-ticket-resolution-openenv"
+version = "0.1.0"
+description = "OpenEnv environment for AI customer support ticket resolution."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "OpenEnv Submission" }
+]
+dependencies = [
+  "fastapi",
+  "openai>=1.0.0",
+  "pydantic>=2.0.0",
+  "pyyaml",
+  "uvicorn",
+]
+
+[tool.setuptools]
+py-modules = ["inference", "main"]
+
+[tool.setuptools.packages.find]
+include = ["env*", "models*", "tasks*"]
