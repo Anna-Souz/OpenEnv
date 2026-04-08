@@ -1,4 +1,4 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Body
 from pydantic import BaseModel
 from env.support_env import SupportEnv
 import traceback
@@ -11,7 +11,7 @@ class ResetRequest(BaseModel):
     task_id: str = "task1_easy"
 
 @app.post("/reset")
-def reset(req: ResetRequest):
+def reset(req: ResetRequest = Body(default_factory=ResetRequest)):
     try:
         # Guarantee HTTP 200 via robust wrapper 
         obs, info = env_instance.reset(task_id=req.task_id)
