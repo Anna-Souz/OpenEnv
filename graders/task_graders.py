@@ -1,9 +1,16 @@
 import re
 from typing import List, Dict, Any
 
+EPSILON = 1e-4
+
+
+def _normalize_open_interval(score: float) -> float:
+    """Clamp scores into the strict open interval (0, 1)."""
+    return min(max(score, EPSILON), 1.0 - EPSILON)
+
 def grade_task(task_id: str, action_history: List[Dict[str, Any]]) -> float:
     """
-    Returns a deterministic score between 0.0 and 1.0 based on the sequence of operations.
+    Returns a deterministic score strictly within (0, 1) based on the sequence of operations.
     Penalizes spamming or bad actions strictly.
     """
     if task_id == "task1_easy":
@@ -12,7 +19,7 @@ def grade_task(task_id: str, action_history: List[Dict[str, Any]]) -> float:
         return _grade_task2(action_history)
     elif task_id == "task3_hard":
         return _grade_task3(action_history)
-    return 0.0
+    return EPSILON
 
 def _grade_task1(history: List[Dict[str, Any]]) -> float:
     score = 0.0
@@ -26,7 +33,7 @@ def _grade_task1(history: List[Dict[str, Any]]) -> float:
     asked = sum(1 for a in history if a.get("action_type") == "ask_user")
     score -= (asked * 0.2)
     score = score - (_count_repeats(history) * 0.2)
-    return max(0.0, min(1.0, score))
+    return _normalize_open_interval(score)
 
 def _grade_task2(history: List[Dict[str, Any]]) -> float:
     score = 0.0
@@ -40,7 +47,7 @@ def _grade_task2(history: List[Dict[str, Any]]) -> float:
     if refunded: score -= 0.5
     
     score = score - (_count_repeats(history) * 0.2)
-    return max(0.0, min(1.0, score))
+    return _normalize_open_interval(score)
 
 def _grade_task3(history: List[Dict[str, Any]]) -> float:
     score = 0.0
@@ -58,7 +65,7 @@ def _grade_task3(history: List[Dict[str, Any]]) -> float:
         score -= 0.8
         
     score = score - (_count_repeats(history) * 0.2)
-    return max(0.0, min(1.0, score))
+    return _normalize_open_interval(score)
 
 def _count_repeats(history: List[Dict[str, Any]]) -> int:
     repeats = 0

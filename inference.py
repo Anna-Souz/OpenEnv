@@ -5,6 +5,13 @@ import time
 from openai import OpenAI
 from env.support_env import SupportEnv
 
+EPSILON = 1e-4
+
+
+def _normalize_open_interval(score: float) -> float:
+    """Clamp scores into the strict open interval (0, 1)."""
+    return min(max(score, EPSILON), 1.0 - EPSILON)
+
 def run_inference():
     # 1. Extreme Determinism
     random.seed(42)
@@ -74,7 +81,7 @@ def run_inference():
         # Final score calculated as per OpenEnv spec
         MAX_TOTAL_REWARD = 2.0
         final_score = sum(env.step_rewards) / MAX_TOTAL_REWARD
-        final_score = min(max(final_score, 0.0), 1.0)
+        final_score = _normalize_open_interval(final_score)
         
         success = final_score > 0.5
         print(f"[END] success={str(success).lower()} steps={env.current_step} score={final_score:.4f} rewards={json.dumps(env.step_rewards)}")
