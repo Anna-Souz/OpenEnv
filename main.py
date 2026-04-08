@@ -36,6 +36,14 @@ def step(action: Dict[str, Any]):
         traceback.print_exc()
         return {"observation": {}, "reward": -1.0, "done": True, "info": {"error": str(e)}}
 
+@app.get("/")
+def root():
+    return {
+        "status": "ok",
+        "message": "OpenEnv API is running",
+        "endpoints": ["/reset", "/step", "/state"]
+    }
+
 @app.get("/state")
 def state():
     return env_instance.state()
